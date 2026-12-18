@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frida’s Cake Bakery | Repostería con Amor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-soft: #fde8ef;
+      --pink-main: #f4a8c0;
+      --pink-dark: #d86c8f;
+      --cream: #fffaf5;
+      --choco: #4b2c20;
+      --choco-soft: #6f4e41;
+      --mint: #e8f6f2;
+      --white: #ffffff;
+      --shadow: 0 10px 28px rgba(75, 44, 32, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--cream);
+      color: var(--choco);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .brand-text { font-family: 'Fredoka', sans-serif; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 250, 245, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--pink-soft);
+      box-shadow: 0 4px 16px rgba(216, 108, 143, 0.08);
+    }
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--pink-main);
+      background: var(--white);
+    }
+    .brand-text {
+      font-size: 1.25rem;
+      color: var(--choco);
+      line-height: 1.1;
+    }
+    .brand-text span {
+      display: block;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      letter-spacing: 0.5px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    nav button {
+      background: transparent;
+      border: none;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--choco-soft);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    nav button:hover, nav button.active {
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+    }
+    .menu-toggle {
+      display: none;
+      background: var(--pink-soft);
+      border: none;
+      color: var(--pink-dark);
+      font-size: 1.5rem;
+      padding: 6px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    /* PAGES (SPA) */
+    .page-section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+      padding-bottom: 60px;
+    }
+    .page-section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* CAROUSEL */
+    .carousel-wrapper {
+      position: relative;
+      max-width: 1880px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+    .carousel {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      height: 440px;
+      background: var(--pink-soft);
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+    .slide.active { opacity: 1; }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .slide-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 36px 28px 28px;
+      background: linear-gradient(transparent, rgba(75, 44, 32, 0.78));
+      color: var(--white);
+    }
+    .slide-caption h2 { font-size: 1.9rem; margin-bottom: 4px; }
+    .slide-caption p { font-size: 1rem; opacity: 0.95; }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.85);
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      color: var(--choco);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      z-index: 2;
+    }
+    .carousel-btn.prev { left: 32px; }
+    .carousel-btn.next { right: 32px; }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--pink-main);
+      opacity: 0.4;
+      border: none;
+      cursor: pointer;
+    }
+    .dot.active { opacity: 1; transform: scale(1.2); background: var(--pink-dark); }
+
+    /* HOME INTRO & EXTRAS */
+    .intro-box {
+      text-align: center;
+      max-width: 780px;
+      margin: 40px auto 50px;
+      background: var(--white);
+      padding: 36px 28px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 2px solid var(--pink-soft);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+    .intro-box h1 { font-size: 2.2rem; margin-bottom: 12px; color: var(--choco); }
+    .intro-box p { color: var(--choco-soft); font-size: 1.05rem; margin-bottom: 22px; }
+    .btn-primary {
+      display: inline-block;
+      background: var(--pink-dark);
+      color: var(--white);
+      border: none;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-primary:hover { background: #c5587c; transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-block;
+      background: var(--white);
+      color: var(--pink-dark);
+      border: 2px solid var(--pink-main);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin: 40px 0 28px;
+    }
+    .section-title h2 { font-size: 2rem; color: var(--choco); }
+    .section-title p { color: var(--choco-soft); max-width: 600px; margin: 6px auto 0; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 50px;
+    }
+    .feature-card {
+      background: var(--white);
+      padding: 26px;
+      border-radius: var(--radius);
+      text-align: center;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--pink-main);
+    }
+    .feature-card .icon { font-size: 2.2rem; margin-bottom: 10px; }
+    .feature-card h3 { margin-bottom: 6px; font-size: 1.2rem; }
+    .feature-card p { font-size: 0.92rem; color: var(--choco-soft); }
+
+    /* CARDS GRID (GALERIA & MENU) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--pink-soft);
+      transition: transform 0.25s ease;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      background: var(--pink-soft);
+    }
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-body h3 { font-size: 1.2rem; margin-bottom: 6px; }
+    .card-body p { font-size: 0.9rem; color: var(--choco-soft); flex: 1; margin-bottom: 14px; }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .price {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--pink-dark);
+      background: var(--pink-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .btn-order {
+      background: var(--choco);
+      color: var(--white);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn-order:hover { background: var(--pink-dark); }
+
+    /* MENU TABS */
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .tab-btn {
+      background: var(--white);
+      border: 2px solid var(--pink-main);
+      color: var(--choco);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      padding: 12px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .tab-btn.active {
+      background: var(--pink-dark);
+      border-color: var(--pink-dark);
+      color: var(--white);
+    }
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+
+    /* EVENTS */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .event-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border-left: 6px solid var(--pink-dark);
+    }
+    .event-date {
+      display: inline-block;
+      background: var(--mint);
+      color: #2d6a5a;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+    }
+    .contact-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--pink-soft);
+    }
+    .contact-card h3 { margin-bottom: 12px; font-size: 1.4rem; color: var(--pink-dark); }
+    .contact-list { list-style: none; display: grid; gap: 12px; margin-top: 14px; }
+    .contact-list li { display: flex; gap: 10px; align-items: flex-start; color: var(--choco-soft); }
+
+    /* FOOTER */
+    footer {
+      background: var(--pink-soft);
+      text-align: center;
+      padding: 24px 20px;
+      color: var(--choco-soft);
+      font-size: 0.9rem;
+      margin-top: 30px;
+    }
+
+    /* WHATSAPP FLOATING BUTTON */
+    .wa-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #25D366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+      z-index: 2000;
+      transition: transform 0.25s;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+    .wa-float svg { width: 32px; height: 32px; fill: white; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--cream);
+        padding: 16px;
+        border-bottom: 2px solid var(--pink-soft);
+        box-shadow: var(--shadow);
+      }
+      nav.open { display: block; }
+      nav ul { flex-direction: column; align-items: stretch; }
+      nav button { text-align: left; }
+      .menu-toggle { display: block; }
+      .carousel { height: 320px; }
+      .slide-caption h2 { font-size: 1.4rem; }
+      .btn-outline { margin-left: 0; margin-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap" onclick="showPage('inicio')">
+        <img src="img/logo.jpg" alt="Logo Frida's Cake Bakery" class="logo-img" />
+        <div class="brand-text">
+          Frida’s Cake Bakery
+          <span>Since 2014 • Repostería con amor</span>
+        </div>
+      </div>
+
+      <button class="menu-toggle" onclick="toggleNav()" aria-label="Abrir menú">☰</button>
+
+      <nav id="mainNav">
+        <ul>
+          <li><button class="active" data-page="inicio" onclick="showPage('inicio')">Inicio</button></li>
+          <li><button data-page="galeria" onclick="showPage('galeria')">Galería</button></li>
+          <li><button data-page="eventos" onclick="showPage('eventos')">Eventos</button></li>
+          <li><button data-page="menu" onclick="showPage('menu')">Menú</button></li>
+          <li><button data-page="contacto" onclick="showPage('contacto')">Contáctanos</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. HOME / INICIO -->
+  <section id="inicio" class="page-section active">
+    <div class="carousel-wrapper">
+      <div class="carousel" id="carousel">
+        <div class="slide active">
+          <img src="img/truck.jpg" alt="Food Truck Frida's Cake Bakery" />
+          <div class="slide-caption">
+            <h2>¡Visítanos en nuestro Truck!</h2>
+            <p>Postres frescos hechos cada día para endulzar tus noches.</p>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="img/pastel-chocolate.jpg" alt="Pastel de chocolate con almendras" />
+          <div class="slide-caption">
+            <h2>Pastel de Chocolate & Almendras</h2>
+            <p>Bizcocho húmedo con ganache brillante y almendras fileteadas.</p>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="img/fresas-almendras.jpg" alt="Fresas con crema y almendras" />
+          <div class="slide-caption">
+            <h2>Fresas con Crema</h2>
+            <p>Cremositas, frescas y con tus toppings favoritos.</p>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="img/fresidonas.jpg" alt="Fresidonas con Oreo y almendras" />
+          <div class="slide-caption">
+            <h2>Fresidonas Especiales</h2>
+            <p>Mini donitas con fresas, crema, galleta Oreo y chocolate.</p>
+          </div>
+        </div>
+        <button class="carousel-btn prev" onclick="changeSlide(-1)">‹</button>
+        <button class="carousel-btn next" onclick="changeSlide(1)">›</button>
+      </div>
+      <div class="carousel-dots" id="dots"></div>
+    </div>
+
+    <div class="container">
+      <div class="intro-box">
+        <span class="badge">💖 DESDE 2014</span>
+        <h1>Bienvenidos a Frida’s Cake Bakery</h1>
+        <p>
+          Somos una repostería artesanal dedicada a crear momentos dulces e inolvidables.
+          Desde nuestro encantador food truck rosa hasta pasteles personalizados para tus
+          celebraciones más especiales, cada postre está hecho con ingredientes frescos y mucho amor.
+        </p>
+        <button class="btn-primary" onclick="showPage('menu')">Ver Menú Interactivo</button>
+        <button class="btn-outline" onclick="showPage('galeria')">Explorar Galería</button>
+      </div>
+
+      <div class="section-title">
+        <h2>¿Por qué elegirnos?</h2>
+        <p>Calidad artesanal en cada bocado, tanto en el truck como en pedidos especiales.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="icon">🍰</div>
+          <h3>100% Artesanal</h3>
+          <p>Horneamos en pequeños lotes para garantizar frescura, suavidad y sabor casero.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🚚</div>
+          <h3>Venta Móvil</h3>
+          <p>Encuéntranos en nuestro food truck con vasos, cupcakes, flanes y mini donas listas para llevar.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🎉</div>
+          <h3>Pedidos Personalizados</h3>
+          <p>Diseñamos el pastel ideal para cumpleaños, bodas, baby showers y eventos corporativos.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">💬</div>
+          <h3>Atención Directa</h3>
+          <p>Escríbenos por WhatsApp y cotiza o aparta tu postre favorito en minutos.</p>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h2>Favoritos del Público</h2>
+        <p>Algunos de los postres que más enamoran en Frida’s.</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <img src="img/cupcake-oreo.jpg" alt="Cupcake Oreo" />
+          <div class="card-body">
+            <h3>Cupcake de Oreo</h3>
+            <p>Chocolate esponjoso con frosting cremoso, sirope y galleta Oreo.</p>
+            <div class="card-footer">
+              <span class="price">L 55</span>
+              <button class="btn-order" onclick="pedirWhatsApp('Cupcake de Oreo (L 55)')">Pedir</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="img/chocoflan.jpg" alt="Chocoflan" />
+          <div class="card-body">
+            <h3>Chocoflan Clásico</h3>
+            <p>La combinación perfecta entre flan de caramelo y pastel de chocolate húmedo.</p>
+            <div class="card-footer">
+              <span class="price">L 85</span>
+              <button class="btn-order" onclick="pedirWhatsApp('Chocoflan Clásico (L 85)')">Pedir</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="img/fresas-oreo.jpg" alt="Fresas con Crema Oreo" />
+          <div class="card-body">
+            <h3>Fresas con Crema Oreo</h3>
+            <p>Capas de fresas frescas, crema especial, chocolate y abundante galleta Oreo triturada.</p>
+            <div class="card-footer">
+              <span class="price">L 110</span>
+              <button class="btn-order" onclick="pedirWhatsApp('Fresas con Crema Oreo (L 110)')">Pedir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. GALERÍA -->
+  <section id="galeria" class="page-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Galería Dulce</h2>
+        <p>Conoce nuestros postres recién hechos. Los precios están expresados en Lempiras (L) y puedes pedirlos directo por WhatsApp.</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <img src="img/cupcake-oreo.jpg" alt="Cupcake de Oreo" />
+          <div class="card-body">
+            <h3>Cupcake de Oreo</h3>
+            <p>Bizcocho intenso de chocolate coronado con crema suave, drizzle de chocolate y media Oreo.</p>
+            <div class="card-footer">
+              <span class="price">L 55</span>
+              <button class="btn-order" onclick="pedirWhatsApp('Cupcake de Oreo')">Pedir</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="img/chocoflan.jpg" alt="Chocoflan / Pastel Imposible" />
+          <div class="card-body">
+            <h3>Chocoflan (Pastel Imposible)</h3>
+            <p>Base esponjosa de chocolate cubierta con flan cremoso bañado en caramelo dorado. (Porción o entero)</p>
+            <div class="card-footer">
+              <span class="price">L 85</span>
+              <button class="btn-order" onclick="pedirWhatsApp('Chocoflan')">Pedir</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="img/chocoflan.jpg" alt="Chocoflan / Pastel Imposible" />
+          <div class="card-body">
+            <h3>Chocoflan (Pastel Imposible)</h3>
+            <p>Base esponjosa de chocolate cubierta con flan cremoso bañado en caramelo dorado. (Porción o entero)</p>
+            <div class="card-footer">
+              <span class="price">L 85</span>
+              <button class="btn-order" onclick="pedirWhatsApp('Chocoflan')">Pedir</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="img/fresas-almendras.jpg" alt="Fresas con Crema y Almendras" />
+          <div class="card-body">
+            <h3>Fresas con Crema & Almendras</h3>
+            <p>Fresas frescas en capas con crema batida dulce, toque de caramelo y almendras fileteadas tostadas.</p>
+            <div class="card-footer">
+              <span class="price">L 120</span>
+              <button class="btn-order" onclick="pedirWhatsApp('Fresas con Crema y Almendras')">Pedir</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="img/fresas-oreo.jpg" alt="Fresas con Crema Oreo" />
+          <div class="card-body">
+            <h3>Fresas con Crema Oreo</h3>
+            <p>Vaso generoso de fresas, crema, salsa de chocolate y lluvia crujiente de galleta Oreo.</p>
+            <div class="card-footer">
+              <span class="price">L 110</span>
+              <button class="btn-order" onclick="pedirWhatsApp('Fresas con Crema Oreo')">Pedir</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="img/pastel-chocolate.jpg" alt="Pastel de Chocolate y Almendras" />
+          <div class="card-body">
+            <h3>Pastel de Chocolate con Almendras</h3>
+            <p>Doble capa de bizcocho húmedo de chocolate, cubierta de ganache brillante y almendras fileteadas.</p>
+            <div class="card-footer">
+              <span class="price">L 95 / porción</span>
+              <button class="btn-order" onclick="pedirWhatsApp('Pastel de Chocolate con Almendras')">Pedir</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="img/fresidonas.jpg" alt="Fresidonas" />
+          <div class="card-body">
+            <h3>Fresidonas</h3>
+            <p>Bandeja de mini donitas suaves con crema, fresas frescas, chocolate líquido, Oreo y almendras.</p>
+            <div class="card-footer">
+              <span class="price">L 130</span>
+              <button class="btn-order" onclick="pedirWhatsApp('Fresidonas')">Pedir</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="img/vasos-tres-leches.jpg" alt="Postres en vaso" />
+          <div class="card-body">
+            <h3>Pastel en Vaso (Chocolate o Tres Leches)</h3>
+            <p>Práctico y delicioso envase individual en capas cremosas de bizcocho de chocolate o vainilla con chispas.</p>
+            <div class="card-footer">
+              <span class="price">L 75</span>
+              <button class="btn-order" onclick="pedirWhatsApp('Pastel en Vaso')">Pedir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. EVENTOS -->
+  <section id="eventos" class="page-section">
+    <div class="container">
+      <div class="section-title">
+        <span class="badge">🎁 NOVEDADES</span>
+        <h2>Próximos Eventos y Sorteos</h2>
+        <p>Entérate de nuestras dinámicas, ferias, temporadas especiales y sorteos para ganar postres gratis.</p>
+      </div>
+
+      <div class="events-grid">
+        <div class="event-card">
+          <span class="event-date">📅 Próximamente</span>
+          <h3>Sorteo Dulce Navideño</h3>
+          <p>Participa para ganar una caja sorpresa con Chocoflan, Cupcakes de Oreo y Fresas con Crema. Pronto anunciaremos las bases en nuestras redes y WhatsApp.</p>
+          <br>
+          <button class="btn-primary" onclick="pedirWhatsApp('Quiero información del Sorteo Dulce Navideño')">Quiero Participar</button>
+        </div>
+
+        <div class="event-card">
+          <span class="event-date">🚚 Fines de Semana</span>
+          <h3>Noches en el Food Truck</h3>
+          <p>Ven con tu familia y amigos a disfrutar de nuestro menú móvil recién hecho, combos especiales y postres de temporada en un ambiente lleno de luces y dulzura.</p>
+          <br>
+          <button class="btn-outline" onclick="showPage('contacto')">Ver Ubicación</button>
+        </div>
+
+        <div class="event-card">
+          <span class="event-date">🎂 Todo el Año</span>
+          <h3>Preventas de Temporada</h3>
+          <p>En fechas especiales (Día de la Madre, San Valentín, Navidad y Graduaciones) abrimos cupos limitados para cajas de regalo y pasteles temáticos.</p>
+          <br>
+          <button class="btn-primary" onclick="pedirWhatsApp('Quiero consultar las preventas de temporada')">Consultar Cupos</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MENÚ INTERACTIVO -->
+  <section id="menu" class="page-section">
+    <div class="container">
+      <div class="section-title">
+        <span class="badge">📋 MENÚ INTERACTIVO</span>
+        <h2>Elige cómo quieres disfrutar Frida’s</h2>
+        <p>Selecciona entre nuestro menú rápido de venta móvil (Truck) o nuestros productos bajo pedido y personalizados.</p>
+      </div>
+
+      <div class="menu-tabs">
+        <button class="tab-btn active" onclick="switchMenuTab('truck', this)">🚚 Menú Venta Móvil (Truck)</button>
+        <button class="tab-btn" onclick="switchMenuTab('personalizados', this)">🎂 Pedidos & Personalizados</button>
+      </div>
+
+      <!-- TAB 1: TRUCK -->
+      <div id="tab-truck" class="menu-panel active">
+        <div class="cards-grid">
+          <div class="card">
+            <img src="img/fresas-oreo.jpg" alt="Fresas con Crema Oreo" />
+            <div class="card-body">
+              <h3>Fresas con Crema Oreo 120 onz.</h3>
+              <p>Vaso grande con crema de la casa, fresas frescas, chocolate y galleta Oreo 120 onz.</p>
+              <div class="card-footer">
+                <span class="price">L 120</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Truck: Fresas con Crema Oreo - 120 onz (L 120)')">Ordenar</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="img/fresas-almendras.jpg" alt="Fresas con Crema y Almendras" />
+            <div class="card-body">
+              <h3>Fresas con Crema & Almendras</h3>
+              <p>Combinación de fresas, crema, toque de caramelo y almendras fileteadas.</p>
+              <div class="card-footer">
+                <span class="price">L 120</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Truck: Fresas con Crema y Almendras (L 120)')">Ordenar</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="img/fresidonas.jpg" alt="Fresidonas" />
+            <div class="card-body">
+              <h3>Fresidonas</h3>
+              <p>Mini donitas con crema batida, fresas picadas, sirope de chocolate, Oreo y almendras.</p>
+              <div class="card-footer">
+                <span class="price">L 130</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Truck: Fresidonas (L 130)')">Ordenar</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="img/cupcake-oreo.jpg" alt="Cupcake de Oreo" />
+            <div class="card-body">
+              <h3>Cupcake de Oreo</h3>
+              <p>Esponjoso de chocolate con betún cremoso, salsa de chocolate y media Oreo.</p>
+              <div class="card-footer">
+                <span class="price">L 55</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Truck: Cupcake de Oreo (L 55)')">Ordenar</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="img/vasos-tres-leches.jpg" alt="Postres en Vaso" />
+            <div class="card-body">
+              <h3>Pastel en Vaso</h3>
+              <p>Disponible en Chocolate con crema o Tres Leches tradicional con chispas.</p>
+              <div class="card-footer">
+                <span class="price">L 75</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Truck: Pastel en Vaso (L 75)')">Ordenar</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="img/pastel-chocolate.jpg" alt="Porción de Pastel de Chocolate" />
+            <div class="card-body">
+              <h3>Porción Pastel de Chocolate</h3>
+              <p>Rebanada generosa de pastel de chocolate húmedo con ganache y almendras.</p>
+              <div class="card-footer">
+                <span class="price">L 95</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Truck: Porción Pastel de Chocolate (L 95)')">Ordenar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PERSONALIZADOS -->
+      <div id="tab-personalizados" class="menu-panel">
+        <div class="cards-grid">
+          <div class="card">
+            <img src="img/chocoflan.jpg" alt="Chocoflan Entero" />
+            <div class="card-body">
+              <h3>Chocoflan Entero Familiar</h3>
+              <p>Ideal para compartir en reuniones o cumpleaños (10–12 porciones). Encargo con 48h de anticipación.</p>
+              <div class="card-footer">
+                <span class="price">L 550</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Pedido: Chocoflan Entero Familiar (L 550)')">Encargar</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="img/pastel-chocolate.jpg" alt="Pastel Personalizado" />
+            <div class="card-body">
+              <h3>Pastel de Chocolate Entero</h3>
+              <p>Dos pisos de puro sabor a chocolate con ganache brillante y almendras o decoración temática.</p>
+              <div class="card-footer">
+                <span class="price">Desde L 650</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel de Chocolate Entero')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="img/cupcake-oreo.jpg" alt="Docena de Cupcakes" />
+            <div class="card-body">
+              <h3>Caja de 12 Cupcakes</h3>
+              <p>Escoge sabor chocolate u Oreo, vainilla o red velvet con decoración a tu gusto.</p>
+              <div class="card-footer">
+                <span class="price">L 580</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Pedido: Caja de 12 Cupcakes')">Encargar</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="img/truck.jpg" alt="Mesa de Postres" />
+            <div class="card-body">
+              <h3>Mesa de Postres & Eventos</h3>
+              <p>Paquetes especiales con mini postres en vaso, cupcakes, fresas con crema y pastel principal.</p>
+              <div class="card-footer">
+                <span class="price">Cotizar</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Mesa de Postres para evento')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CONTÁCTANOS -->
+  <section id="contacto" class="page-section">
+    <div class="container">
+      <div class="section-title">
+        <span class="badge">💌 SOBRE NOSOTROS</span>
+        <h2>Contáctanos</h2>
+        <p>Nos encantará atenderte y ser parte de tus celebraciones.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Nuestra Historia</h3>
+          <p>
+            <strong>Frida’s Cake Bakery</strong> nació en el 2014 con un sueño muy claro:
+            llevar alegría a cada mesa a través de postres hechos con amor, dedicación y los
+            mejores ingredientes. Hoy contamos tanto con nuestro servicio de pastelería bajo
+            pedido como con nuestro food truck móvil para acercar tus antojos favoritos cada noche.
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <h3>Ubicación y Contacto</h3>
+          <ul class="contact-list">
+            <li><span>📍</span><span><strong>Ubicación del Truck:</strong> Choluteca, Honduras (escríbenos por WhatsApp para enviarte nuestra ubicación exacta en tiempo real).</span></li>
+            <li><span>📱</span><span><strong>WhatsApp / Teléfono:</strong> +504 8912-6012</span></li>
+            <li><span>⏰</span><span><strong>Horarios:</strong> Pedidos personalizados de lunes a sábado. Atención en Truck según agenda semanal.</span></li>
+          </ul>
+          <br>
+          <button class="btn-primary" onclick="pedirWhatsApp('Hola, me gustaría recibir su ubicación y más información 😊')">
+            Enviar Mensaje por WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>Frida’s Cake Bakery</strong> • Since 2014 • Repostería con Amor 💖</p>
+    <p>WhatsApp: +504 8912-6012 | Honduras</p>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a href="https://wa.me/50489126012?text=Hola%20Frida%E2%80%99s%20Cake%20Bakery%2C%20quiero%20hacer%20un%20pedido%20%F0%9F%98%8A"
+     class="wa-float" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 32 32"><path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.347.613 4.64 1.773 6.667L2.667 29.333l6.853-1.787A13.26 13.26 0 0 0 16.004 29.333C23.36 29.333 29.333 23.36 29.333 16S23.36 2.667 16.004 2.667zm0 24.16c-2.067 0-4.08-.56-5.84-1.613l-.413-.24-4.067 1.053 1.08-3.96-.267-.427A10.75 10.75 0 0 1 5.173 16c0-5.973 4.853-10.827 10.831-10.827S26.827 10.027 26.827 16 21.977 26.827 16.004 26.827zm5.933-8.107c-.32-.16-1.92-.947-2.213-1.053-.293-.107-.507-.16-.72.16-.213.32-.827 1.053-1.013 1.267-.187.213-.373.24-.693.08-.32-.16-1.36-.507-2.587-1.6-.96-.853-1.6-1.907-1.787-2.227-.187-.32-.02-.493.14-.653.147-.147.32-.373.48-.56.16-.187.213-.32.32-.533.107-.213.053-.4-.027-.56-.08-.16-.72-1.733-.987-2.373-.26-.627-.52-.547-.72-.547h-.613c-.213 0-.56.08-.853.4-.293.32-1.12 1.093-1.12 2.667s1.147 3.093 1.307 3.307c.16.213 2.253 3.44 5.453 4.827.76.333 1.36.533 1.827.68.76.24 1.453.2 2 .12.613-.093 1.92-.787 2.187-1.547.267-.76.267-1.413.187-1.547-.08-.133-.293-.213-.613-.373z"/></svg>
+  </a>
+
+  <script>
+    // Navegación entre páginas
+    function showPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+
+      document.querySelectorAll('nav button').forEach(b => {
+        b.classList.toggle('active', b.dataset.page === pageId);
+      });
+
+      document.getElementById('mainNav').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleNav() {
+      document.getElementById('mainNav').classList.toggle('open');
+    }
+
+    // Tabs del Menú
+    function switchMenuTab(tabId, btn) {
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // Carrusel
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('dots');
+
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (idx === 0 ? ' active' : '');
+      dot.onclick = () => goToSlide(idx);
+      dotsContainer.appendChild(dot);
+    });
+
+    function goToSlide(index) {
+      slides[currentSlide].classList.remove('active');
+      dotsContainer.children[currentSlide].classList.remove('active');
+      currentSlide = (index + slides.length) % slides.length;
+      slides[currentSlide].classList.add('active');
+      dotsContainer.children[currentSlide].classList.add('active');
+    }
+
+    function changeSlide(step) {
+      goToSlide(currentSlide + step);
+    }
+
+    setInterval(() => changeSlide(1), 5000);
+
+    // Pedidos por WhatsApp
+    function pedirWhatsApp(producto) {
+      const msg = encodeURIComponent(`Hola Frida's Cake Bakery, me interesa: ${producto} 😊`);
+      window.open(`https://wa.me/50489126012?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>
