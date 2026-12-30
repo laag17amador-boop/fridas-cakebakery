@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="/img/logo.jpg">
   <style>
     :root {
       --pink-soft: #fde8ef;
@@ -290,10 +291,10 @@
       border: 1px solid var(--pink-soft);
       transition: transform 0.25s ease;
     }
-    .card:hover { transform: translateY(-4px); }
+    .card:hover { transform: translateY(-26px); }
     .card img {
       width: 100%;
-      height: 230px;
+      height: 430px;
       object-fit: cover;
       background: var(--pink-soft);
     }
@@ -451,6 +452,120 @@
       .slide-caption h2 { font-size: 1.4rem; }
       .btn-outline { margin-left: 0; margin-top: 10px; }
     }
+
+    /* Variables para cambiar los colores fácilmente */
+:root {
+  --bg-section: #fdf8f5;       /* Fondo suave */
+  --text-dark: #2d2424;        /* Color del título */
+  --text-muted: #6e6060;       /* Color del párrafo */
+  --accent-color: #e88d9c;     /* Color principal (botón y etiqueta) */
+  --accent-hover: #d67686;     /* Hover del botón */
+}
+
+.video-section {
+  background-color: var(--bg-section);
+  padding: 80px 20px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.video-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 48px;
+  align-items: center;
+}
+
+/* Estilos del texto */
+.video-badge {
+  display: inline-block;
+  background-color: rgba(232, 141, 156, 0.18);
+  color: var(--accent-hover);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  margin-bottom: 16px;
+}
+
+.video-content h2 {
+  font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+  color: var(--text-dark);
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+
+.video-content p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0 0 28px;
+}
+
+.video-btn {
+  display: inline-block;
+  background-color: var(--accent-color);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(232, 141, 156, 0.28);
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.video-btn:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 24px rgba(232, 141, 156, 0.36);
+}
+
+/* Marco moderno del video */
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: #000;
+  box-shadow: 0 24px 50px rgba(45, 36, 36, 0.14);
+  border: 6px solid #ffffff;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.video-wrapper:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 60px rgba(45, 36, 36, 0.2);
+}
+
+.video-wrapper video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Adaptación a celulares y tablets */
+@media (max-width: 860px) {
+  .video-section {
+    padding: 56px 20px;
+  }
+
+  .video-container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .video-wrapper {
+    border-width: 4px;
+    border-radius: 18px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -471,7 +586,7 @@
       <nav id="mainNav">
         <ul>
           <li><button class="active" data-page="inicio" onclick="showPage('inicio')">Inicio</button></li>
-          <li><button data-page="galeria" onclick="showPage('galeria')">Galería</button></li>
+          <!-- <li><button data-page="galeria" onclick="showPage('galeria')">Galería</button></li>-->
           <li><button data-page="eventos" onclick="showPage('eventos')">Eventos</button></li>
           <li><button data-page="menu" onclick="showPage('menu')">Menú</button></li>
           <li><button data-page="contacto" onclick="showPage('contacto')">Contáctanos</button></li>
@@ -511,6 +626,7 @@
             <h2>Fresidonas Especiales</h2>
             <p>Mini donitas con fresas, crema, galleta Oreo y chocolate.</p>
           </div>
+          
         </div>
         <button class="carousel-btn prev" onclick="changeSlide(-1)">‹</button>
         <button class="carousel-btn next" onclick="changeSlide(1)">›</button>
@@ -527,7 +643,7 @@
           Desde nuestro encantador food truck rosa hasta pasteles personalizados para tus
           celebraciones más especiales, cada postre está hecho con ingredientes frescos y mucho amor.
         </p>
-        <button class="btn-primary" onclick="showPage('menu')">Ver Menú Interactivo</button>
+        <button class="btn-primary" onclick="showPage('menu')">Ver Menú </button>
         <button class="btn-outline" onclick="showPage('galeria')">Explorar Galería</button>
       </div>
 
@@ -559,6 +675,37 @@
         </div>
       </div>
 
+
+      <section class="video-section">
+  <div class="video-container">
+    
+    <!-- Columna de texto -->
+    <div class="video-content">
+      <span class="video-badge">Nuevo</span>
+      <h2>Para los pequeñoa de la casa</h2>
+      <p>
+        Descubre cómo preparamos cada detalle con dedicación y calidad. 
+        Ademas por la compra en el truck los niños juegan GRATIS.
+      </p>
+      <button class="btn-primary" onclick="showPage('menu')">Ver Menú </button>
+    </div>
+
+    <!-- Columna del video -->
+    <div class="video-wrapper">
+      <video 
+        controls 
+        playsinline 
+        preload="metadata" 
+        poster="/img/truck.jpg">
+        <source src="/video/brincolin.mp4" type="video/mp4">
+        Tu navegador no soporta la reproducción de video.
+      </video>
+    </div>
+
+  </div>
+</section>
+
+
       <div class="section-title">
         <h2>Favoritos del Público</h2>
         <p>Algunos de los postres que más enamoran en Frida’s.</p>
@@ -572,7 +719,7 @@
             <p>Chocolate esponjoso con frosting cremoso, sirope y galleta Oreo.</p>
             <div class="card-footer">
               <span class="price">L 55</span>
-              <button class="btn-order" onclick="pedirWhatsApp('Cupcake de Oreo (L 55)')">Pedir</button>
+              <button class="btn-order" onclick="pedirWhatsApp('Cupcake de Oreo (L 20)')">Pedir</button>
             </div>
           </div>
         </div>
@@ -583,7 +730,7 @@
             <p>La combinación perfecta entre flan de caramelo y pastel de chocolate húmedo.</p>
             <div class="card-footer">
               <span class="price">L 85</span>
-              <button class="btn-order" onclick="pedirWhatsApp('Chocoflan Clásico (L 85)')">Pedir</button>
+              <button class="btn-order" onclick="pedirWhatsApp('Chocoflan Clásico (L 70)')">Pedir</button>
             </div>
           </div>
         </div>
@@ -594,7 +741,7 @@
             <p>Capas de fresas frescas, crema especial, chocolate y abundante galleta Oreo triturada.</p>
             <div class="card-footer">
               <span class="price">L 110</span>
-              <button class="btn-order" onclick="pedirWhatsApp('Fresas con Crema Oreo (L 110)')">Pedir</button>
+              <button class="btn-order" onclick="pedirWhatsApp('Fresas con Crema Oreo (L 120)')">Pedir</button>
             </div>
           </div>
         </div>
@@ -603,6 +750,7 @@
   </section>
 
   <!-- 2. GALERÍA -->
+   <!--
   <section id="galeria" class="page-section">
     <div class="container">
       <div class="section-title">
@@ -617,7 +765,7 @@
             <h3>Cupcake de Oreo</h3>
             <p>Bizcocho intenso de chocolate coronado con crema suave, drizzle de chocolate y media Oreo.</p>
             <div class="card-footer">
-              <span class="price">L 55</span>
+              <span class="price">L 20</span>
               <button class="btn-order" onclick="pedirWhatsApp('Cupcake de Oreo')">Pedir</button>
             </div>
           </div>
@@ -629,7 +777,7 @@
             <h3>Chocoflan (Pastel Imposible)</h3>
             <p>Base esponjosa de chocolate cubierta con flan cremoso bañado en caramelo dorado. (Porción o entero)</p>
             <div class="card-footer">
-              <span class="price">L 85</span>
+              <span class="price">L 70</span>
               <button class="btn-order" onclick="pedirWhatsApp('Chocoflan')">Pedir</button>
             </div>
           </div>
@@ -641,7 +789,7 @@
             <h3>Chocoflan (Pastel Imposible)</h3>
             <p>Base esponjosa de chocolate cubierta con flan cremoso bañado en caramelo dorado. (Porción o entero)</p>
             <div class="card-footer">
-              <span class="price">L 85</span>
+              <span class="price">L 70</span>
               <button class="btn-order" onclick="pedirWhatsApp('Chocoflan')">Pedir</button>
             </div>
           </div>
@@ -665,7 +813,7 @@
             <h3>Fresas con Crema Oreo</h3>
             <p>Vaso generoso de fresas, crema, salsa de chocolate y lluvia crujiente de galleta Oreo.</p>
             <div class="card-footer">
-              <span class="price">L 110</span>
+              <span class="price">L 120</span>
               <button class="btn-order" onclick="pedirWhatsApp('Fresas con Crema Oreo')">Pedir</button>
             </div>
           </div>
@@ -677,7 +825,7 @@
             <h3>Pastel de Chocolate con Almendras</h3>
             <p>Doble capa de bizcocho húmedo de chocolate, cubierta de ganache brillante y almendras fileteadas.</p>
             <div class="card-footer">
-              <span class="price">L 95 / porción</span>
+              <span class="price">L 70 / porción</span>
               <button class="btn-order" onclick="pedirWhatsApp('Pastel de Chocolate con Almendras')">Pedir</button>
             </div>
           </div>
@@ -689,7 +837,7 @@
             <h3>Fresidonas</h3>
             <p>Bandeja de mini donitas suaves con crema, fresas frescas, chocolate líquido, Oreo y almendras.</p>
             <div class="card-footer">
-              <span class="price">L 130</span>
+              <span class="price">L 80</span>
               <button class="btn-order" onclick="pedirWhatsApp('Fresidonas')">Pedir</button>
             </div>
           </div>
@@ -698,7 +846,7 @@
         <div class="card">
           <img src="img/vasos-tres-leches.jpg" alt="Postres en vaso" />
           <div class="card-body">
-            <h3>Pastel en Vaso (Chocolate o Tres Leches)</h3>
+            <h3>Cuchareable</h3>
             <p>Práctico y delicioso envase individual en capas cremosas de bizcocho de chocolate o vainilla con chispas.</p>
             <div class="card-footer">
               <span class="price">L 75</span>
@@ -709,7 +857,7 @@
       </div>
     </div>
   </section>
-
+-->
   <!-- 3. EVENTOS -->
   <section id="eventos" class="page-section">
     <div class="container">
@@ -727,6 +875,7 @@
           <br>
           <button class="btn-primary" onclick="pedirWhatsApp('Quiero información del Sorteo Dulce Navideño')">Quiero Participar</button>
         </div>
+
 
         <div class="event-card">
           <span class="event-date">🚚 Fines de Semana</span>
@@ -751,8 +900,7 @@
   <section id="menu" class="page-section">
     <div class="container">
       <div class="section-title">
-        <span class="badge">📋 MENÚ INTERACTIVO</span>
-        <h2>Elige cómo quieres disfrutar Frida’s</h2>
+        <h2>Echa un vistazo al menú de nuestro food truck o descubre algunos de nuestros pedidos personalizados.</h2>
         <p>Selecciona entre nuestro menú rápido de venta móvil (Truck) o nuestros productos bajo pedido y personalizados.</p>
       </div>
 
@@ -778,11 +926,22 @@
           <div class="card">
             <img src="img/fresas-almendras.jpg" alt="Fresas con Crema y Almendras" />
             <div class="card-body">
-              <h3>Fresas con Crema & Almendras</h3>
-              <p>Combinación de fresas, crema, toque de caramelo y almendras fileteadas.</p>
+              <h3>Fresas con Crema & Almendras 120 onz.</h3>
+              <p>Combinación de fresas, crema, toque de caramelo y almendras fileteadas 120 onz.</p>
               <div class="card-footer">
                 <span class="price">L 120</span>
-                <button class="btn-order" onclick="pedirWhatsApp('Truck: Fresas con Crema y Almendras (L 120)')">Ordenar</button>
+                <button class="btn-order" onclick="pedirWhatsApp('Truck: Fresas con Crema y Almendras - 120 onz. (L 120)')">Ordenar</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="/img_truck/Donas rellenas.jpeg" alt="Donas Rellenas" />
+            <div class="card-body">
+              <h3>Donas Rellenas</h3>
+              <p>Mini donitas con crema batida, fresas picadas, sirope de chocolate, Oreo y almendras.</p>
+              <div class="card-footer">
+                <span class="price">L 90</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Truck: Donas Rellenas (L 90)')">Ordenar</button>
               </div>
             </div>
           </div>
@@ -792,8 +951,8 @@
               <h3>Fresidonas</h3>
               <p>Mini donitas con crema batida, fresas picadas, sirope de chocolate, Oreo y almendras.</p>
               <div class="card-footer">
-                <span class="price">L 130</span>
-                <button class="btn-order" onclick="pedirWhatsApp('Truck: Fresidonas (L 130)')">Ordenar</button>
+                <span class="price">L 95</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Truck: Fresidonas (L 95)')">Ordenar</button>
               </div>
             </div>
           </div>
@@ -803,19 +962,63 @@
               <h3>Cupcake de Oreo</h3>
               <p>Esponjoso de chocolate con betún cremoso, salsa de chocolate y media Oreo.</p>
               <div class="card-footer">
-                <span class="price">L 55</span>
-                <button class="btn-order" onclick="pedirWhatsApp('Truck: Cupcake de Oreo (L 55)')">Ordenar</button>
+                <span class="price">L 20</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Truck: Cupcake de Oreo (L 20)')">Ordenar</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="/img_truck/cupcake vainilla2.jpeg" alt="Cupcake de Vainilla" />
+            <div class="card-body">
+              <h3>Cupcake de Vainilla</h3>
+              <p>Esponjoso de vainilla con betún cremoso y un pretzel.</p>
+              <div class="card-footer">
+                <span class="price">L 20</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Truck: Cupcake de Vainilla (L 20)')">Ordenar</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="/img_truck/cucharable maracuya 2.jpeg" alt="Postres en Vaso" />
+            <div class="card-body">
+              <h3>Cucharables - Maracuya</h3>
+              <p>Postre en vaso, pastel humedo con crema y crema de maracuya.</p>
+              <div class="card-footer">
+                <span class="price">L 60</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Truck: Cucharable - Maracuya (L 60)')">Ordenar</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="/img_truck/cucharable vainilla.jpeg" alt="Postres en Vaso" />
+            <div class="card-body">
+              <h3>Cucharables - Vainilla</h3>
+              <p>Postre en vaso, pastel humedo con crema y crema de vainilla.</p>
+              <div class="card-footer">
+                <span class="price">L 60</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Truck: Cucharable - Vainilla (L 60)')">Ordenar</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="/img_truck/cucharable de fresa.jpeg" alt="Postres en Vaso" />
+            <div class="card-body">
+              <h3>Cucharables - Fresa</h3>
+              <p>Postre en vaso, pastel humedo con crema y crema de fresa.</p>
+              <div class="card-footer">
+                <span class="price">L 60</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Truck: Cucharable - Fresa (L 60)')">Ordenar</button>
               </div>
             </div>
           </div>
           <div class="card">
             <img src="img/vasos-tres-leches.jpg" alt="Postres en Vaso" />
             <div class="card-body">
-              <h3>Pastel en Vaso</h3>
-              <p>Disponible en Chocolate con crema o Tres Leches tradicional con chispas.</p>
+              <h3>Cucharable -  Chocolate</h3>
+              <p>Postre en vaso, pastel humedo con crema y crema de Chocolate.</p>
               <div class="card-footer">
-                <span class="price">L 75</span>
-                <button class="btn-order" onclick="pedirWhatsApp('Truck: Pastel en Vaso (L 75)')">Ordenar</button>
+                <span class="price">L 70</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Truck: Cucharable - Chocolate (L 60)')">Ordenar</button>
               </div>
             </div>
           </div>
@@ -825,11 +1028,27 @@
               <h3>Porción Pastel de Chocolate</h3>
               <p>Rebanada generosa de pastel de chocolate húmedo con ganache y almendras.</p>
               <div class="card-footer">
-                <span class="price">L 95</span>
-                <button class="btn-order" onclick="pedirWhatsApp('Truck: Porción Pastel de Chocolate (L 95)')">Ordenar</button>
+                <span class="price">L 65 - Porción</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Truck: Porción Pastel de Chocolate (L 65)')">Ordenar</button>
               </div>
             </div>
           </div>
+          <div class="card">
+            <img src="img/chocoflan.jpg" alt="Porción de Postre de ChocoFlan" />
+            <div class="card-body">
+              <h3>Porción de Postre de ChocoFlan</h3>
+              <p>Rebanada generosa de postre de chocoFlan.</p>
+              <div class="card-footer">
+                <span class="price">L 70</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Truck: Porción del Postre ChocoFlan (L 70)')">Ordenar</button>
+              </div>
+            </div>
+          </div>
+          
+         
+          
+          
+          
         </div>
       </div>
 
@@ -837,49 +1056,1370 @@
       <div id="tab-personalizados" class="menu-panel">
         <div class="cards-grid">
           <div class="card">
-            <img src="img/chocoflan.jpg" alt="Chocoflan Entero" />
+            <img src="img/pastel_15_anos.jpeg" alt="Pastel de 15 años" />
             <div class="card-body">
-              <h3>Chocoflan Entero Familiar</h3>
-              <p>Ideal para compartir en reuniones o cumpleaños (10–12 porciones). Encargo con 48h de anticipación.</p>
+              <h3>Pastel de 15 años</h3>
+              <p>
+                El centro de atención para una noche inolvidable. Pastel artesanal de varios niveles con acabado liso y elegante, diseñado a medida para combinar con la temática, el vestido y los colores de la celebración. <br>
+
+                Pedido y disponibilidad: <br>
+
+                Anticipación recomendada: 1 a 2 semanas (sujeto a disponibilidad).
+                Precio: Bajo cotización según número de porciones, niveles y nivel de detalle decorativo.
+            </p>
               <div class="card-footer">
-                <span class="price">L 550</span>
-                <button class="btn-order" onclick="pedirWhatsApp('Pedido: Chocoflan Entero Familiar (L 550)')">Encargar</button>
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Pedido: Pastel de 15 años (L ---)')">Cotizar</button>
               </div>
             </div>
           </div>
+
           <div class="card">
-            <img src="img/pastel-chocolate.jpg" alt="Pastel Personalizado" />
+            <img src="img/pastel_15_anos2.jpeg" alt="Pastel de 15 años" />
             <div class="card-body">
               <h3>Pastel de Chocolate Entero</h3>
-              <p>Dos pisos de puro sabor a chocolate con ganache brillante y almendras o decoración temática.</p>
+              <p>
+                El centro de atención para una noche inolvidable. Pastel artesanal de varios niveles con acabado liso y elegante, diseñado a medida para combinar con la temática, el vestido y los colores de la celebración. <br>
+
+                Pedido y disponibilidad: <br>
+
+                Anticipación recomendada: 1 a 2 semanas (sujeto a disponibilidad).
+                Precio: Bajo cotización según número de porciones, niveles y nivel de detalle decorativo.
+              </p>
               <div class="card-footer">
-                <span class="price">Desde L 650</span>
-                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel de Chocolate Entero')">Cotizar</button>
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel de 15 años')">Cotizar</button>
               </div>
             </div>
           </div>
           <div class="card">
-            <img src="img/cupcake-oreo.jpg" alt="Docena de Cupcakes" />
+            <img src="img/pastel_15anos3.jpeg" alt="Pastel de 15 años" />
             <div class="card-body">
-              <h3>Caja de 12 Cupcakes</h3>
-              <p>Escoge sabor chocolate u Oreo, vainilla o red velvet con decoración a tu gusto.</p>
+              <h3>Pastel de 15 años</h3>
+              <p>
+                El centro de atención para una noche inolvidable. Pastel artesanal de varios niveles con acabado liso y elegante, diseñado a medida para combinar con la temática, el vestido y los colores de la celebración. <br>
+
+                Pedido y disponibilidad: <br>
+
+                Anticipación recomendada: 1 a 2 semanas (sujeto a disponibilidad).
+                Precio: Bajo cotización según número de porciones, niveles y nivel de detalle decorativo.
+              </p>
               <div class="card-footer">
-                <span class="price">L 580</span>
-                <button class="btn-order" onclick="pedirWhatsApp('Pedido: Caja de 12 Cupcakes')">Encargar</button>
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Pedido: Pastel de 15 años')">Cotizar</button>
               </div>
             </div>
           </div>
           <div class="card">
-            <img src="img/truck.jpg" alt="Mesa de Postres" />
+            <img src="img/pastel_15anos5.jpeg" alt="Pastel de 15 años" />
             <div class="card-body">
               <h3>Mesa de Postres & Eventos</h3>
               <p>Paquetes especiales con mini postres en vaso, cupcakes, fresas con crema y pastel principal.</p>
               <div class="card-footer">
-                <span class="price">Cotizar</span>
-                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Mesa de Postres para evento')">Cotizar</button>
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel de 15 años')">Cotizar</button>
               </div>
             </div>
           </div>
+          
+          <div class="card">
+            <img src="img/paste_granjsa.jpeg" alt="Pastel de Granja" />
+            <div class="card-body">
+              <h3>Pastel de Granja</h3>
+              <p>Pastel personalizado con el sabor de torta que guste y relleno.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel de Granja')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_3d.jpeg" alt="Pastel 3D" />
+            <div class="card-body">
+              <h3>Pastel 3D</h3>
+              <p>Pastel personalizado con el sabor de torta que guste y relleno.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel 3D')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_abejita.jpeg" alt="Pastel Abejita" />
+            <div class="card-body">
+              <h3>Pastel Abejita</h3>
+              <p>Pastel personalizado con el sabor de torta que guste y relleno.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel Abejita')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_abejita2.jpeg" alt="Pastel Abejita" />
+            <div class="card-body">
+              <h3>Pastel Abejita</h3>
+              <p>Pastel personalizado con el sabor de torta que guste y relleno.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel Abejita')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_arcoiris_conejo.jpeg" alt="Pastel Conejo de Fondant" />
+            <div class="card-body">
+              <h3>Pastel Conejo de Fondant</h3>
+              <p>Pastel personalizado con el sabor de torta que guste y relleno.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel Conejo de Fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_baby_dino.jpeg" alt="Pastel Baby Dino" />
+            <div class="card-body">
+              <h3>Pastel Baby Dino</h3>
+              <p>Pastel personalizado con el sabor de torta que guste y relleno.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel Baby Dino')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_barbie.jpeg" alt="Pastel Baby Barbie" />
+            <div class="card-body">
+              <h3>Pastel Baby Barbie</h3>
+              <p>Pastel personalizado con el sabor de torta que guste y relleno.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel Baby Barbie')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_bobesponja.jpeg" alt="Pastel Bob Esponja" />
+            <div class="card-body">
+              <h3>Pastel Bob Esponja</h3>
+              <p>Pastel personalizado con el sabor de torta que guste y relleno.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel Bob Esponja')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_boda.jpeg" alt="Pastel Boda" />
+            <div class="card-body">
+              <h3>Pastel Boda</h3>
+              <p>Pastel personalizado con el sabor de torta que guste y relleno.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel Boda')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/Pastel_boda2.jpeg" alt="Pastel Boda" />
+            <div class="card-body">
+              <h3>Pastel Boda</h3>
+              <p>Pastel personalizado con el sabor de torta que guste y relleno.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel Boda')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_boda3.jpeg" alt="Pastel Boda" />
+            <div class="card-body">
+              <h3>Pastel Boda</h3>
+              <p>Pastel personalizado con el sabor de torta que guste y relleno.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel Boda')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_boda4.jpeg" alt="Pastel Boda" />
+            <div class="card-body">
+              <h3>Pastel Boda</h3>
+              <p>Pastel personalizado con el sabor de torta que guste y relleno.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel Boda')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/Pastel_boda5.jpeg" alt="Pastel Boda" />
+            <div class="card-body">
+              <h3>Pastel Boda</h3>
+              <p>Pastel personalizado con el sabor de torta que guste y relleno.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel Boda')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/Pastel_boda6.jpeg" alt="Pastel Boda" />
+            <div class="card-body">
+              <h3>Pastel Boda</h3>
+              <p>Pastel personalizado con el sabor de torta que guste y relleno.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel Boda')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/Pastel_boda8.jpeg" alt="Pastel Boda" />
+            <div class="card-body">
+              <h3>Pastel Boda</h3>
+              <p>Pastel personalizado con el sabor de torta que guste y relleno.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel Boda')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_chocolate2.jpeg" alt="Pastel de Chocolate con Fresas" />
+            <div class="card-body">
+              <h3>Pastel de Chocolate con Fresas</h3>
+              <p>Pastel de chocolate con fresas.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel de Chocolate con Fresas')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_chocolate5.jpeg" alt="Pastel de Chocolate con Oreo" />
+            <div class="card-body">
+              <h3>Pastel de Chocolate con Oreo</h3>
+              <p>Pastel de chocolate con Oreo.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel de Chocolate con Oreo')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_chocolate_fresas2.jpeg" alt="Pastel de Chocolate con Fresas" />
+            <div class="card-body">
+              <h3>Pastel de Chocolate con Fresas</h3>
+              <p>Pastel de chocolate con fresas.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel de Chocolate con Fresas')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_choluvision.jpeg" alt="Pastel de CholuVision" />
+            <div class="card-body">
+              <h3>Pastel personalizado para CholuVision</h3>
+              <p>Pastel para CholuVision.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel personalizado para CholuVision')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_coco.jpeg" alt="Pastel de Coco" />
+            <div class="card-body">
+              <h3>Pastel Coco</h3>
+              <p>Pastel personalizado de una tematica de playa y un coco.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel Coco')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_conejito.jpeg" alt="Pastel de Conejio" />
+            <div class="card-body">
+              <h3>Pastel Conejo</h3>
+              <p>Pastel personalizado de una tematica de un conejo con flores y lustre de mantequilla.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel Conejo')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_conejo.jpeg" alt="Pastel de Conejo" />
+            <div class="card-body">
+              <h3>Pastel Conejo 3D</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_corona.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_corona4.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_corona_rosa.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_cortecarne.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_cortecarne2.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_cortecarne3.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_cortecarne4.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_cortecarne5.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_cortecarne6.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_cortecarne7.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_cortecarne8.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_cumple.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_de_dinero.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_de_flores.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_de_lilo_stich.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flamenco.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flamenco2.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flamenco3.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flamenco5.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores10.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores11.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores12.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores13.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores14.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores15.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores16.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores17.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores18.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores19.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores2.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores20.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores21.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores3.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores4.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores5.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores6.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores7.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores8.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_flores9.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_granja3.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_hadas.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_hadas2.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_hamburgesa.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_hellok.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_hotweels.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_hp.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_huntrix2.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_jardin.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_jurasic.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_lego.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_lego3.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_lilo_stich.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_lilo_stich2.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_lilo_stich3.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_limon.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_lustre_mantequilla.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_m_mouse.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_maquillaje_cc.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_maquina_costurar.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_mar.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_mar2.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_mariposa.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_masha_oso.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_miney_mouse.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_moana.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_mundial.jpeg" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_oso.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_pato.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_pescador.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_pescador.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_pollito2.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_quimica.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_ramen.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_rene_3d.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_rene_3d3.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_sombre_hp.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_spider_man.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_spider_man2.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_vaquero.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_vaquero2.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_vaquero3.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_virgen_maria.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_zafari.jpeg" alt="Pastel de Corona" />
+            <div class="card-body">
+              <h3>Pastel Corona</h3>
+              <p>Pastel personalizado de conejo en 3D con fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/pastel_zafari2.jpeg" alt="Pastel de Zafari" />
+            <div class="card-body">
+              <h3>Pastel de Zafari</h3>
+              <p>Pastel personalizado de fondant.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel conejo de fondant')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="img/patel_chocolate_fresas.jpeg" alt="Mini Cake" />
+            <div class="card-body">
+              <h3>Mini Cake</h3>
+              <p>Mini Cake personalizado para 4 personas.</p>
+              <div class="card-footer">
+                <span class="price">L ---</span>
+                <button class="btn-order" onclick="pedirWhatsApp('Cotización: Pastel Mini Cake')">Cotizar</button>
+              </div>
+            </div>
+          </div>
+
+          
+
         </div>
       </div>
     </div>
